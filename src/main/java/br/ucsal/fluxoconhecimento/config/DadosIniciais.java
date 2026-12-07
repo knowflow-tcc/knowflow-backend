@@ -20,7 +20,6 @@ import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.HistoricoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Cria o administrador inicial na primeira execução (RF02)
 @Component
 @Order(1)
 public class DadosIniciais implements CommandLineRunner {

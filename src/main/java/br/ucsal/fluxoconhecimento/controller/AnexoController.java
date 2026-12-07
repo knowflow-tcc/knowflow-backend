@@ -19,7 +19,6 @@ import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.model.Anexo;
 import br.ucsal.fluxoconhecimento.service.AnexoService;
 
-// RF16 - download e arquivamento de anexos
 @RestController
 @RequestMapping("/api/anexos")
 public class AnexoController {

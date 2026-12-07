@@ -33,7 +33,6 @@ import br.ucsal.fluxoconhecimento.dto.ErroDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// Segurança da aplicação (RF01, RF12, RNF01, RNF10, RN01)
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -52,36 +51,28 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Público: tela de login, arquivos estáticos e páginas de erro
                 .requestMatchers("/login.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/error", "/error/**")
                     .permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
-                // RF14 - recuperação de senha (a pessoa ainda não está logada)
                 .requestMatchers("/recuperar-senha.html").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/recuperar-senha", "/api/auth/redefinir-senha").permitAll()
-                // Documentação da API (Swagger); as chamadas feitas por ela continuam exigindo login
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
-                // Administrador: usuários, departamentos, permissões e histórico geral
                 .requestMatchers("/usuarios.html", "/departamentos.html", "/historico.html").hasRole(ADMINISTRADOR)
                 .requestMatchers("/api/usuarios/**", "/api/historico/**").hasRole(ADMINISTRADOR)
                 .requestMatchers(HttpMethod.POST, "/api/departamentos/**").hasRole(ADMINISTRADOR)
                 .requestMatchers(HttpMethod.PUT, "/api/departamentos/**").hasRole(ADMINISTRADOR)
 
-                // Gestor: organiza as categorias
                 .requestMatchers("/categorias.html").hasRole(GESTOR)
                 .requestMatchers(HttpMethod.POST, "/api/categorias/**").hasRole(GESTOR)
                 .requestMatchers(HttpMethod.PUT, "/api/categorias/**").hasRole(GESTOR)
 
-                // Gestor e administrador: painel de indicadores, relatórios e validação de soluções
                 .requestMatchers("/painel.html", "/api/painel/**", "/api/relatorios/**").hasAnyRole(GESTOR, ADMINISTRADOR)
                 .requestMatchers(HttpMethod.PATCH, "/api/solucoes/*/validar").hasAnyRole(GESTOR, ADMINISTRADOR)
 
-                // Todos os perfis: favoritos (RF24) e as próprias notificações (RF21)
                 .requestMatchers("/api/problemas/*/favorito", "/api/notificacoes/**").authenticated()
 
-                // Colaborador e gestor: registro do conhecimento, comentários, avaliações e anexos
                 .requestMatchers("/problema-form.html").hasAnyRole(COLABORADOR, GESTOR)
                 .requestMatchers(HttpMethod.POST, "/api/problemas/**", "/api/solucoes/**").hasAnyRole(COLABORADOR, GESTOR)
                 .requestMatchers(HttpMethod.PUT, "/api/problemas/**", "/api/causas/**", "/api/solucoes/**")
@@ -90,13 +81,11 @@ public class SecurityConfig {
                         "/api/comentarios/**", "/api/anexos/**")
                     .hasAnyRole(COLABORADOR, GESTOR)
 
-                // Todo o resto (busca, detalhes, listas, download de anexos): qualquer usuário logado
                 .anyRequest().authenticated())
             .csrf(csrf -> csrf
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
             .exceptionHandling(e -> e
-                // API: responde JSON 401; telas: redireciona para o login
                 .defaultAuthenticationEntryPointFor(naoAutenticadoApi(), new AntPathRequestMatcher("/api/**"))
                 .defaultAuthenticationEntryPointFor(new LoginUrlAuthenticationEntryPoint("/login.html"),
                         AnyRequestMatcher.INSTANCE)
@@ -110,7 +99,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // RNF01 - senhas guardadas apenas como hash BCrypt
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -124,7 +112,6 @@ public class SecurityConfig {
         return new ProviderManager(provedor);
     }
 
-    // Onde o login guarda o usuário autenticado: na sessão HTTP
     @Bean
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();

@@ -22,7 +22,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
-// Entidade Problema
 @Entity
 @Table(name = "problema")
 public class Problema {
@@ -47,7 +46,6 @@ public class Problema {
     @Column(nullable = false)
     private boolean ativo = true;
 
-    // Autor: quem registrou ("um usuário pode registrar vários problemas")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
@@ -163,12 +161,10 @@ public class Problema {
         return solucoes;
     }
 
-    // Causas não arquivadas
     public List<Causa> getCausasAtivas() {
         return causas.stream().filter(Causa::isAtivo).toList();
     }
 
-    // Soluções não arquivadas
     public List<Solucao> getSolucoesAtivas() {
         return solucoes.stream().filter(Solucao::isAtivo).toList();
     }

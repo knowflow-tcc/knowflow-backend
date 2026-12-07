@@ -20,7 +20,6 @@ import br.ucsal.fluxoconhecimento.dto.UsuarioFormDTO;
 import br.ucsal.fluxoconhecimento.service.UsuarioService;
 import jakarta.validation.Valid;
 
-// RF02/RF12 - gestão de usuários (somente administrador)
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {

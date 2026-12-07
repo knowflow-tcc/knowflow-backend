@@ -33,7 +33,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.TokenRecuperacaoSenhaRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// RF14 - recuperação de senha por e-mail (com RNF01 e RNF09)
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class RecuperacaoSenhaServiceTest {
@@ -56,7 +55,6 @@ class RecuperacaoSenhaServiceTest {
         when(usuarioRepository.findByEmailIgnoreCase("usuario1@empresa.com")).thenReturn(Optional.of(usuario));
     }
 
-    // Pede o link e devolve o código que foi enviado no e-mail
     private String pedirLink() {
         service.solicitar("usuario1@empresa.com");
         ArgumentCaptor<String> texto = ArgumentCaptor.forClass(String.class);

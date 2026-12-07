@@ -14,7 +14,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.AvaliacaoSolucaoRepository;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 
-// RF18 - o usuário indica se uma solução o ajudou
 @Service
 public class AvaliacaoSolucaoService {
 

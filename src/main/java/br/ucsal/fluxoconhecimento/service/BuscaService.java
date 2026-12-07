@@ -31,9 +31,6 @@ import br.ucsal.fluxoconhecimento.model.Solucao;
 import br.ucsal.fluxoconhecimento.repository.FavoritoRepository;
 import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 
-// Busca (RF08, RF19) e semelhantes (RF09) usando a tabela hash e a árvore de categorias.
-// O índice fica em memória: montado ao iniciar e atualizado a cada cadastro, edição ou arquivamento.
-// Pesos: título 3, palavras-chave 2, demais campos 1.
 @Service
 public class BuscaService {
 
@@ -43,9 +40,7 @@ public class BuscaService {
     static final int PESO_CATEGORIA = 1;
     static final int PESO_CAUSA_SOLUCAO = 1;
 
-    // Abaixo disso a sugestão de semelhantes vira ruído
     static final int SEMELHANCA_MINIMA_SUGESTAO = 20;
-    // Semelhança mínima para contar como o mesmo problema (painel)
     static final int SEMELHANCA_RECORRENCIA = 50;
     static final int LIMITE_RESULTADOS = 200;
     static final int LIMITE_SEMELHANTES = 5;
@@ -66,10 +61,6 @@ public class BuscaService {
         this.favoritoRepository = favoritoRepository;
     }
 
-    // ------------------------------------------------------------------
-    // Manutenção do índice
-    // ------------------------------------------------------------------
-
     @EventListener(ApplicationReadyEvent.class)
     @Transactional(readOnly = true)
     public void reconstruirIndice() {
@@ -80,14 +71,12 @@ public class BuscaService {
                 indice.totalDocumentos(), indice.totalTermos());
     }
 
-    // Nomes de categorias fazem parte do índice: se a árvore mudou, reindexa
     @EventListener
     @Transactional(readOnly = true)
     public void aoAlterarCategorias(CategoriasAlteradasEvent evento) {
         reconstruirIndice();
     }
 
-    // Indexa (ou reindexa) um problema; problemas arquivados saem do índice
     public void indexar(Problema problema) {
         if (!problema.isAtivo()) {
             indice.remover(problema.getId());
@@ -129,11 +118,6 @@ public class BuscaService {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Consultas
-    // ------------------------------------------------------------------
-
-    // RF08/RF19 - busca com filtros e ordenação; RF24 - filtro de favoritos
     @Transactional(readOnly = true)
     public List<ResultadoBuscaDTO> buscar(FiltroBuscaDTO filtro, Long idUsuarioLogado) {
         Long idUsuario = usuarioLogado.obter(idUsuarioLogado).getId();
@@ -142,7 +126,6 @@ public class BuscaService {
         List<String> termos = NormalizadorTexto.termos(filtro.texto());
         boolean comTexto = !termos.isEmpty();
 
-        // 1) Candidatos: pela tabela hash (quando há texto) ou todos os problemas ativos
         Map<Long, IndiceBuscaHash.Resultado> relevancia = new HashMap<>();
         List<Problema> candidatos;
         if (comTexto) {
@@ -152,7 +135,6 @@ public class BuscaService {
             candidatos = problemaRepository.findByAtivoTrue();
         }
 
-        // 2) Filtros; a categoria inclui toda a subárvore (percurso na árvore)
         Set<Long> categorias = filtro.categoriaId() == null ? null : arvore.idsDaSubarvore(filtro.categoriaId());
         LocalDateTime inicio = filtro.de() == null ? null : filtro.de().atStartOfDay();
         LocalDateTime fim = filtro.ate() == null ? null : filtro.ate().plusDays(1).atStartOfDay();
@@ -165,7 +147,6 @@ public class BuscaService {
                 .filter(p -> inicio == null || !p.getDataRegistro().isBefore(inicio))
                 .filter(p -> fim == null || p.getDataRegistro().isBefore(fim));
 
-        // 3) Ordenação
         String ordem = filtro.ordem() == null || filtro.ordem().isBlank()
                 ? (comTexto ? "relevancia" : "recentes")
                 : filtro.ordem();
@@ -185,7 +166,6 @@ public class BuscaService {
                 .toList();
     }
 
-    // RF09 - problemas parecidos com o texto digitado no cadastro
     @Transactional(readOnly = true)
     public List<SemelhanteDTO> semelhantes(String texto, Long ignorarId, Long idUsuarioLogado) {
         usuarioLogado.obter(idUsuarioLogado);
@@ -216,7 +196,6 @@ public class BuscaService {
                 .toList();
     }
 
-    // RF13 - quantos registros são praticamente o mesmo problema
     public Map<Long, Integer> contarRecorrencias(Collection<Problema> problemas) {
         Set<Long> conjunto = problemas.stream().map(Problema::getId).collect(Collectors.toSet());
         Map<Long, Integer> recorrencias = new HashMap<>();

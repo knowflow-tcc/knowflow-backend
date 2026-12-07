@@ -12,7 +12,6 @@ import br.ucsal.fluxoconhecimento.model.Problema;
 import br.ucsal.fluxoconhecimento.model.Solucao;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 
-// Regras de permissão POR REGISTRO (RF12)
 public final class Permissoes {
 
     private Permissoes() {
@@ -22,7 +21,6 @@ public final class Permissoes {
         return usuario.getPerfil() == Perfil.COLABORADOR || usuario.getPerfil() == Perfil.GESTOR;
     }
 
-    // RN06 - editar ou arquivar um registro criado por autor no departamento
     public static boolean podeEditar(Usuario usuario, Usuario autor, Departamento departamento) {
         if (!podeRegistrar(usuario)) {
             return false;
@@ -46,7 +44,6 @@ public final class Permissoes {
         return podeEditar(usuario, solucao.getUsuario(), solucao.getProblema().getDepartamento());
     }
 
-    // RN07 - validar uma solução do problema
     public static boolean podeValidar(Usuario usuario, Problema problema) {
         if (usuario.getPerfil() == Perfil.ADMINISTRADOR) {
             return true;
@@ -55,32 +52,26 @@ public final class Permissoes {
                 && mesmoId(usuario.getDepartamento().getId(), problema.getDepartamento().getId());
     }
 
-    // RF17 - comentam soluções os perfis Colaborador e Gestor
     public static boolean podeComentar(Usuario usuario) {
         return podeRegistrar(usuario);
     }
 
-    // RF17 - arquiva o comentário o autor ou o gestor do departamento
     public static boolean podeArquivarComentario(Usuario usuario, Comentario comentario) {
         return podeEditar(usuario, comentario.getUsuario(), comentario.getSolucao().getProblema().getDepartamento());
     }
 
-    // RF18 - o autor não avalia a própria solução
     public static boolean podeAvaliar(Usuario usuario, Solucao solucao) {
         return podeRegistrar(usuario) && !mesmoId(usuario.getId(), solucao.getUsuario().getId());
     }
 
-    // RF16/RN06 - anexar a um problema: quem pode editá-lo
     public static boolean podeAnexarAoProblema(Usuario usuario, Problema problema) {
         return podeEditarProblema(usuario, problema);
     }
 
-    // RF16/RN06 - anexar a uma solução: quem pode editá-la
     public static boolean podeAnexarASolucao(Usuario usuario, Solucao solucao) {
         return podeEditarSolucao(usuario, solucao);
     }
 
-    // RF16 - arquiva o anexo quem enviou ou o gestor do departamento
     public static boolean podeArquivarAnexo(Usuario usuario, Long idAutorAnexo, Departamento departamentoDoProblema) {
         if (!podeRegistrar(usuario)) {
             return false;
@@ -90,7 +81,6 @@ public final class Permissoes {
                     && mesmoId(usuario.getDepartamento().getId(), departamentoDoProblema.getId()));
     }
 
-    // Explica, conforme o perfil, por que a edição foi negada (RNF13)
     public static String motivoSemPermissaoDeEdicao(Usuario usuario) {
         return switch (usuario.getPerfil()) {
             case COLABORADOR -> "Você só pode alterar os registros que você mesmo criou.";

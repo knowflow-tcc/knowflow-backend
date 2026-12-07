@@ -45,7 +45,6 @@ class NormalizadorTextoTest {
 
     @Test
     void consultaEIndiceGeramOMesmoTermoParaVariacoes() {
-        // Tudo isso deve virar o mesmo termo, senão a busca não encontraria
         assertEquals(NormalizadorTexto.termos("Impressoras"), NormalizadorTexto.termos("impressora"));
         assertEquals(NormalizadorTexto.termos("WIFI"), NormalizadorTexto.termos("wi-fi"));
         assertEquals(NormalizadorTexto.termos("Solução"), NormalizadorTexto.termos("solucoes"));

@@ -20,7 +20,6 @@ import br.ucsal.fluxoconhecimento.model.Notificacao;
 import br.ucsal.fluxoconhecimento.model.Solucao;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 
-// Converte entidades em DTOs
 public final class Conversor {
 
     private Conversor() {
@@ -46,7 +45,6 @@ public final class Conversor {
         return new CausaDTO(c.getId(), c.getDescricao(), c.getUsuario().getNome(), podeEditar);
     }
 
-    // Solução sem a lista de anexos (respostas das operações sobre uma única solução)
     public static SolucaoDTO solucao(Solucao s, Usuario logado) {
         return solucao(s, logado, List.of());
     }

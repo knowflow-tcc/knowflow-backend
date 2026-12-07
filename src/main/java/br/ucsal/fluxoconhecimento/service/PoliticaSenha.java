@@ -2,7 +2,6 @@ package br.ucsal.fluxoconhecimento.service;
 
 import br.ucsal.fluxoconhecimento.excecao.RegraNegocioException;
 
-// RNF09 - mínimo de 8 caracteres, com letras e números
 public final class PoliticaSenha {
 
     public static final int TAMANHO_MINIMO = 8;

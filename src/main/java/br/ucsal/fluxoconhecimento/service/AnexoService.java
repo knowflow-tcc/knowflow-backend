@@ -23,11 +23,9 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.AnexoRepository;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 
-// RF16 - anexar arquivos (imagens e documentos) a problemas e soluções
 @Service
 public class AnexoService {
 
-    // Extensões aceitas e o tipo (MIME) com que o arquivo é devolvido no download
     static final Map<String, String> TIPOS_PERMITIDOS = Map.ofEntries(
             Map.entry("png", "image/png"),
             Map.entry("jpg", "image/jpeg"),
@@ -92,7 +90,6 @@ public class AnexoService {
         return salvar(anexo, usuario, solucao.getProblema());
     }
 
-    // Download: qualquer usuário logado (todos consultam o conhecimento - RF20)
     @Transactional(readOnly = true)
     public Anexo baixar(Long id, Long idUsuarioLogado) {
         usuarioLogado.obter(idUsuarioLogado);
@@ -120,13 +117,11 @@ public class AnexoService {
         historicoService.registrar(AcaoHistorico.ARQUIVAMENTO, Historico.TABELA_ANEXO, anexo.getId(), usuario);
     }
 
-    // Anexos ativos do problema e das suas soluções, sem o conteúdo dos arquivos
     @Transactional(readOnly = true)
     public List<AnexoInfo> listarDoProblema(Long idProblema) {
         return anexoRepository.listarDoProblema(idProblema);
     }
 
-    // Tipo (MIME) usado no download, a partir da extensão do nome do arquivo
     public static String tipoPorExtensao(String nomeArquivo) {
         return TIPOS_PERMITIDOS.get(extensao(nomeArquivo));
     }
@@ -162,7 +157,6 @@ public class AnexoService {
         return Conversor.anexo(info, usuario, problema.getDepartamento(), problema.isAtivo());
     }
 
-    // Mantém só o nome do arquivo (sem pastas) e remove caracteres de controle
     static String nomeSeguro(String original) {
         String nome = original == null ? "" : original.replace('\\', '/');
         nome = nome.substring(nome.lastIndexOf('/') + 1).replaceAll("[\\p{Cntrl}\"]", "").trim();

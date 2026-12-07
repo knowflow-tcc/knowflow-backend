@@ -2,7 +2,6 @@ package br.ucsal.fluxoconhecimento.dto;
 
 import java.util.List;
 
-// Painel de indicadores (RF13)
 public record PainelDTO(
         Long departamentoId,
         String departamentoNome,

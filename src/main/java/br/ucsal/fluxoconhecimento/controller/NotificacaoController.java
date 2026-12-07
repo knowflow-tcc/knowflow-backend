@@ -13,7 +13,6 @@ import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.dto.NotificacoesDTO;
 import br.ucsal.fluxoconhecimento.service.NotificacaoService;
 
-// RF21 - notificações do usuário logado (sino no topo das telas)
 @RestController
 @RequestMapping("/api/notificacoes")
 public class NotificacaoController {

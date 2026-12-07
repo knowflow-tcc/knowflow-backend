@@ -19,7 +19,6 @@ import br.ucsal.fluxoconhecimento.dto.DepartamentoFormDTO;
 import br.ucsal.fluxoconhecimento.service.DepartamentoService;
 import jakarta.validation.Valid;
 
-// RF03 - departamentos
 @RestController
 @RequestMapping("/api/departamentos")
 public class DepartamentoController {

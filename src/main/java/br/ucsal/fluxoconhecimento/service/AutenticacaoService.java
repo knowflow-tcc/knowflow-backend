@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// RF01 - busca o usuário pelo e-mail para o login
 @Service
 public class AutenticacaoService implements UserDetailsService {
 

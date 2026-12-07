@@ -10,7 +10,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Causa (RF05)
 @Entity
 @Table(name = "causa")
 public class Causa {
@@ -22,7 +21,6 @@ public class Causa {
     @Column(nullable = false, length = 5000)
     private String descricao;
 
-    // RN05: só existe vinculada a um problema
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_problema", nullable = false)
     private Problema problema;

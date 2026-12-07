@@ -21,7 +21,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Gestão de usuários (RF02, RF12)
 @Service
 public class UsuarioService {
 
@@ -41,7 +40,6 @@ public class UsuarioService {
         this.usuarioLogado = usuarioLogado;
     }
 
-    // Dados de quem está logado
     @Transactional(readOnly = true)
     public UsuarioLogadoDTO usuarioLogado(Long idUsuarioLogado) {
         return Conversor.usuarioLogado(usuarioLogado.obter(idUsuarioLogado));
@@ -98,7 +96,6 @@ public class UsuarioService {
         return Conversor.usuario(usuario);
     }
 
-    // RF02 - desativar sem perder o que o usuário registrou
     @Transactional
     public UsuarioDTO desativar(Long id, Long idUsuarioLogado) {
         Usuario admin = exigirAdministrador(idUsuarioLogado);
@@ -129,7 +126,6 @@ public class UsuarioService {
         return Conversor.usuario(usuario);
     }
 
-    // RNF02 (LGPD) - apaga os dados pessoais de um usuário que saiu da empresa
     @Transactional
     public UsuarioDTO anonimizar(Long id, Long idUsuarioLogado) {
         Usuario admin = exigirAdministrador(idUsuarioLogado);
@@ -150,7 +146,6 @@ public class UsuarioService {
         return logado;
     }
 
-    // Não deixa o sistema ficar sem administrador ativo
     private void garantirOutroAdministradorAtivo(Usuario usuario) {
         long adminsAtivos = usuarioRepository.countByPerfilAndAtivoTrue(Perfil.ADMINISTRADOR);
         if (usuario.isAtivo() && adminsAtivos <= 1) {

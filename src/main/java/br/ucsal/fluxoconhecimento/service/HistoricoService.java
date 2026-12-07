@@ -20,7 +20,6 @@ import br.ucsal.fluxoconhecimento.model.Solucao;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.HistoricoRepository;
 
-// RN10 - registra toda inclusão, alteração ou arquivamento
 @Service
 public class HistoricoService {
 
@@ -39,7 +38,6 @@ public class HistoricoService {
         historicoRepository.save(new Historico(acao, tabelaAfetada, idRegistro, usuario, LocalDateTime.now()));
     }
 
-    // Histórico do problema e de tudo ligado a ele
     @Transactional(readOnly = true)
     public List<HistoricoDTO> doProblema(Problema problema, List<Long> idsAnexos) {
         List<Historico> entradas = new ArrayList<>(historicoRepository
@@ -64,7 +62,6 @@ public class HistoricoService {
         }
     }
 
-    // Histórico geral de ações
     @Transactional(readOnly = true)
     public List<HistoricoDTO> listarGeral(String tabelaAfetada, Long idUsuarioLogado) {
         Usuario logado = usuarioLogado.obter(idUsuarioLogado);

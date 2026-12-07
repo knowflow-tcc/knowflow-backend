@@ -11,7 +11,6 @@ import br.ucsal.fluxoconhecimento.model.Solucao;
 import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 
-// Cria objetos de dominio prontos para os testes unitarios
 public final class Fabrica {
 
     private Fabrica() {

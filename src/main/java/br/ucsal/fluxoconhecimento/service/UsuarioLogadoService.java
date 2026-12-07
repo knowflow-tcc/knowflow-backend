@@ -7,7 +7,6 @@ import br.ucsal.fluxoconhecimento.excecao.AcessoNegadoException;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Carrega do banco o usuário que fez a requisição
 @Service
 public class UsuarioLogadoService {
 

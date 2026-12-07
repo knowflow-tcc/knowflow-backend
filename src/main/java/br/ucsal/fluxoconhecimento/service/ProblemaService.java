@@ -35,7 +35,6 @@ import br.ucsal.fluxoconhecimento.repository.FavoritoRepository;
 import br.ucsal.fluxoconhecimento.repository.PalavraChaveRepository;
 import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 
-// Registro do conhecimento - problemas
 @Service
 public class ProblemaService {
 
@@ -96,7 +95,6 @@ public class ProblemaService {
         return paraDetalhe(problema, usuario);
     }
 
-    // RF15/RN09 - arquivar: sai da busca, mas continua no banco
     @Transactional
     public ProblemaDetalheDTO arquivar(Long id, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -109,7 +107,6 @@ public class ProblemaService {
         return paraDetalhe(problema, usuario);
     }
 
-    // RF23 - marcar como aberto ou resolvido
     @Transactional
     public ProblemaDetalheDTO alterarStatus(Long id, StatusProblema status, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -123,7 +120,6 @@ public class ProblemaService {
         return paraDetalhe(problema, usuario);
     }
 
-    // RF20 - detalhes (todos os perfis podem consultar)
     @Transactional(readOnly = true)
     public ProblemaDetalheDTO detalhar(Long id, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -136,7 +132,6 @@ public class ProblemaService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Problema não encontrado."));
     }
 
-    // Problema que ainda pode receber alterações (não arquivado)
     public Problema buscarAtivo(Long id) {
         Problema problema = buscarEntidade(id);
         if (!problema.isAtivo()) {
@@ -153,7 +148,6 @@ public class ProblemaService {
         problema.setPalavrasChave(palavrasChave(form.palavrasChave()));
     }
 
-    // RF07 - normaliza as palavras-chave e reaproveita as existentes
     private Set<PalavraChave> palavrasChave(List<String> termos) {
         Set<String> limpos = new LinkedHashSet<>();
         if (termos != null) {
@@ -196,7 +190,6 @@ public class ProblemaService {
     private ProblemaDetalheDTO paraDetalhe(Problema p, Usuario usuario) {
         ArvoreCategorias arvore = categoriaService.arvore();
 
-        // RF16 - anexos do problema e de cada solução (sem o conteúdo dos arquivos)
         List<AnexoDTO> anexosDoProblema = new ArrayList<>();
         Map<Long, List<AnexoDTO>> anexosPorSolucao = new HashMap<>();
         if (p.getId() != null) {
@@ -210,8 +203,6 @@ public class ProblemaService {
             }
         }
 
-        // Cap. 6: as soluções validadas aparecem em destaque e no topo da lista;
-        // depois vem as que mais ajudaram (RF18) e, por fim, as mais recentes
         List<SolucaoDTO> solucoes = p.getSolucoesAtivas().stream()
                 .sorted(Comparator.comparing(Solucao::isValidada).reversed()
                         .thenComparing(Solucao::getTotalAjudou, Comparator.reverseOrder())

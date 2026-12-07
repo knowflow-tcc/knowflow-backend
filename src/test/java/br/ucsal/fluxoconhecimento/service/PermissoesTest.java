@@ -15,7 +15,6 @@ import br.ucsal.fluxoconhecimento.model.Perfil;
 import br.ucsal.fluxoconhecimento.model.Problema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 
-// RF12, RN06 e RN07 - quem pode registrar, editar e validar
 class PermissoesTest {
 
     private Departamento ti;

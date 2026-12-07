@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Entidade Departamento (RF03)
 @Entity
 @Table(name = "departamento")
 public class Departamento {

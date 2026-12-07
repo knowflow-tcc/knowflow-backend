@@ -7,7 +7,6 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 
-// Documentação da API REST (Swagger UI em /swagger-ui.html)
 @Configuration
 public class OpenApiConfig {
 

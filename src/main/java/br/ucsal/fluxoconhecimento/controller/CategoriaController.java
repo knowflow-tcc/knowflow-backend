@@ -20,7 +20,6 @@ import br.ucsal.fluxoconhecimento.dto.CategoriaNoDTO;
 import br.ucsal.fluxoconhecimento.service.CategoriaService;
 import jakarta.validation.Valid;
 
-// RF07 - categorias em árvore
 @RestController
 @RequestMapping("/api/categorias")
 public class CategoriaController {
@@ -31,13 +30,11 @@ public class CategoriaController {
         this.categoriaService = categoriaService;
     }
 
-    // Lista na ordem da árvore (pré-ordem), com nível e caminho
     @GetMapping
     public List<CategoriaDTO> listar(@AuthenticationPrincipal UsuarioAutenticado eu) {
         return categoriaService.listar(eu.getId());
     }
 
-    // A árvore aninhada: raízes com seus filhos
     @GetMapping("/arvore")
     public List<CategoriaNoDTO> arvore(@AuthenticationPrincipal UsuarioAutenticado eu) {
         return categoriaService.listarArvore(eu.getId());

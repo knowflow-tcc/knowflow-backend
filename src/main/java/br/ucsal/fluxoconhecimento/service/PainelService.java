@@ -24,7 +24,6 @@ import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 
-// RF13 - painel com indicadores (Gestor e Administrador)
 @Service
 public class PainelService {
 
@@ -79,7 +78,6 @@ public class PainelService {
                 solucoesMaisUteis(solucoes));
     }
 
-    // Problemas que mais se repetem
     private List<ItemContagemDTO> problemasRecorrentes(List<Problema> problemas) {
         Map<Long, Integer> recorrencias = buscaService.contarRecorrencias(problemas);
         return problemas.stream()
@@ -91,7 +89,6 @@ public class PainelService {
                 .toList();
     }
 
-    // RF13 - soluções mais reutilizadas (RF18)
     private List<ItemContagemDTO> solucoesMaisUteis(List<Solucao> solucoes) {
         return solucoes.stream()
                 .filter(s -> s.getTotalAjudou() > 0)
@@ -103,7 +100,6 @@ public class PainelService {
                 .toList();
     }
 
-    // Problemas por categoria principal
     private List<ItemContagemDTO> categoriasComMaisProblemas(List<Problema> problemas) {
         ArvoreCategorias arvore = categoriaService.arvore();
         Map<String, Long> porCategoria = new HashMap<>();
@@ -125,7 +121,6 @@ public class PainelService {
         return ranking(contagem, 8);
     }
 
-    // Registros por mês, incluindo meses sem registro
     static List<ItemContagemDTO> evolucaoMensal(List<Problema> problemas, YearMonth mesAtual) {
         TreeMap<YearMonth, Long> porMes = new TreeMap<>();
         YearMonth primeiro = mesAtual.minusMonths(MESES_EVOLUCAO - 1L);

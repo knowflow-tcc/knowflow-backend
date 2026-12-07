@@ -32,7 +32,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
-// RF01 - autenticação por e-mail e senha
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -69,7 +68,6 @@ public class AuthController {
             throw new FalhaAutenticacaoException("E-mail ou senha incorretos. Confira os dados e tente novamente.");
         }
 
-        // Nova sessão a cada login (proteção contra fixação de sessão) e guarda o usuário nela
         request.getSession(true);
         request.changeSessionId();
         SecurityContext contexto = SecurityContextHolder.createEmptyContext();
@@ -86,7 +84,6 @@ public class AuthController {
         return usuarioService.usuarioLogado(usuario.getId());
     }
 
-    // Sempre 204, exista o e-mail ou não (não revela quem tem cadastro)
     @PostMapping("/recuperar-senha")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void recuperarSenha(@Valid @RequestBody RecuperarSenhaDTO dados) {

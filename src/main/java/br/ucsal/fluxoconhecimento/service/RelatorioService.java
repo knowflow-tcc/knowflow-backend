@@ -33,7 +33,6 @@ import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 
-// RF22 - relatório de problemas em PDF (OpenPDF)
 @Service
 public class RelatorioService {
 
@@ -56,7 +55,6 @@ public class RelatorioService {
         this.usuarioLogado = usuarioLogado;
     }
 
-    // Período informado (inclusive); sem datas = mês atual
     @Transactional(readOnly = true)
     public byte[] problemasPdf(LocalDate de, LocalDate ate, Long idDepartamentoFiltro, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -103,7 +101,6 @@ public class RelatorioService {
         documento.add(new Paragraph("Gerado por " + usuario.getNome() + " em " + DATA_HORA.format(LocalDateTime.now())
                 + ". Problemas arquivados não entram no relatório.", pequena));
 
-        // Resumo
         long abertos = problemas.stream().filter(p -> p.getStatus() == StatusProblema.ABERTO).count();
         long resolvidos = problemas.size() - abertos;
         List<Solucao> solucoes = problemas.stream().flatMap(p -> p.getSolucoesAtivas().stream()).toList();
@@ -122,7 +119,6 @@ public class RelatorioService {
         }
         documento.add(resumo);
 
-        // Problemas por categoria principal (raiz da árvore de categorias)
         Map<String, Long> porCategoria = new HashMap<>();
         for (Problema p : problemas) {
             List<String> caminho = arvore.caminho(p.getCategoria().getId());
@@ -144,7 +140,6 @@ public class RelatorioService {
             documento.add(categorias);
         }
 
-        // Lista detalhada
         documento.add(espaco(subtitulo, "Problemas registrados no período"));
         if (problemas.isEmpty()) {
             documento.add(new Paragraph("Nenhum problema registrado neste período.", normal));

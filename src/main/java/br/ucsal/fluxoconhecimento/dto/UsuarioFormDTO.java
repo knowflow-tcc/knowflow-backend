@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-// Entrada de cadastro/edição de usuário (RF02)
 public record UsuarioFormDTO(
         @NotBlank(message = "Informe o nome.")
         @Size(max = 120, message = "O nome pode ter no máximo 120 caracteres.") String nome,

@@ -11,7 +11,6 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-// Testes da tabela hash de busca (RF08, RF09)
 class IndiceBuscaHashTest {
 
     private IndiceBuscaHash indice;
@@ -21,7 +20,6 @@ class IndiceBuscaHashTest {
         indice = new IndiceBuscaHash();
     }
 
-    // Indexa o texto com peso 1 por ocorrência (como a descrição de um problema)
     private void indexar(long id, String texto) {
         Map<String, Integer> pesos = new HashMap<>();
         for (String termo : NormalizadorTexto.termos(texto)) {
@@ -48,7 +46,6 @@ class IndiceBuscaHashTest {
 
     @Test
     void termoRaroValeMaisQueTermoComum() {
-        // "lento" aparece em 3 problemas; "vpn" só no problema 4
         indexar(1, "sistema lento");
         indexar(2, "computador lento");
         indexar(3, "rede lento");
@@ -70,8 +67,8 @@ class IndiceBuscaHashTest {
 
     @Test
     void pesoMaiorNoTituloAumentaARelevancia() {
-        indice.indexar(1, Map.of("email", 1, "celular", 1));   // "email" só na descrição
-        indice.indexar(2, Map.of("email", 3, "servidor", 1));  // "email" no título (peso 3)
+        indice.indexar(1, Map.of("email", 1, "celular", 1));
+        indice.indexar(2, Map.of("email", 3, "servidor", 1));
 
         assertEquals(List.of(2L, 1L), idsEncontrados("email"));
     }
@@ -140,7 +137,7 @@ class IndiceBuscaHashTest {
         assertTrue(idsEncontrados("impressora").isEmpty());
         assertEquals(List.of(2L), idsEncontrados("quebrado"));
         assertFalse(indice.contem(1));
-        assertEquals(2, indice.totalTermos()); // sobram "monitor" e "quebrado"
+        assertEquals(2, indice.totalTermos());
     }
 
     @Test

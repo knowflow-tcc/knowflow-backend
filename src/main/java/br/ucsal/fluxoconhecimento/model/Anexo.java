@@ -14,14 +14,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Anexo (RF16): pertence a um problema ou a uma solução
 @Entity
 @Table(name = "anexo")
-// RNF07: o anexo pertence a um problema OU a uma solução - nunca aos dois, nunca a nenhum
 @Check(name = "ck_anexo_problema_ou_solucao", constraints = "(id_problema is null) <> (id_solucao is null)")
 public class Anexo {
 
-    // Limite do arquivo (o mesmo de spring.servlet.multipart.max-file-size)
     public static final int TAMANHO_MAXIMO = 5 * 1024 * 1024;
 
     @Id
@@ -37,7 +34,6 @@ public class Anexo {
     @Column(nullable = false)
     private long tamanho;
 
-    // Só é lida no download
     @Column(nullable = false, columnDefinition = "bytea")
     private byte[] conteudo;
 
@@ -55,7 +51,6 @@ public class Anexo {
     @JoinColumn(name = "id_solucao")
     private Solucao solucao;
 
-    // Quem anexou
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
@@ -72,7 +67,6 @@ public class Anexo {
         this.dataHora = dataHora;
     }
 
-    // Problema a que o anexo pertence (direto ou pela solução)
     public Problema getProblemaDeOrigem() {
         return problema != null ? problema : solucao.getProblema();
     }

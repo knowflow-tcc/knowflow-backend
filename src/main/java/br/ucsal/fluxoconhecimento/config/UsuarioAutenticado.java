@@ -10,7 +10,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import br.ucsal.fluxoconhecimento.model.Perfil;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 
-// Usuário guardado na sessão após o login (RF01)
 public class UsuarioAutenticado implements UserDetails {
 
     private static final long serialVersionUID = 1L;

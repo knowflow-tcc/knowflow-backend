@@ -10,7 +10,6 @@ import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.dto.PainelDTO;
 import br.ucsal.fluxoconhecimento.service.PainelService;
 
-// RF13 - painel de indicadores
 @RestController
 @RequestMapping("/api/painel")
 public class PainelController {

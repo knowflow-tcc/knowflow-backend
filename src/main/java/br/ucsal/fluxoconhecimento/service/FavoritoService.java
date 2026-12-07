@@ -11,7 +11,6 @@ import br.ucsal.fluxoconhecimento.model.Problema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.FavoritoRepository;
 
-// RF24 - favoritos
 @Service
 public class FavoritoService {
 
@@ -26,7 +25,6 @@ public class FavoritoService {
         this.usuarioLogado = usuarioLogado;
     }
 
-    // Marca (se ainda não estiver marcado)
     @Transactional
     public void marcar(Long idProblema, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -36,7 +34,6 @@ public class FavoritoService {
         }
     }
 
-    // Desmarca (se estiver marcado)
     @Transactional
     public void desmarcar(Long idProblema, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);

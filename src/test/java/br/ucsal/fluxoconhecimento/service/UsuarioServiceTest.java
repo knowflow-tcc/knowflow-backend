@@ -33,7 +33,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// RF02 com RN02, RN03, RNF01, RNF09 e RNF02 (LGPD)
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class UsuarioServiceTest {

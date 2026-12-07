@@ -17,7 +17,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// RF03 - cadastro de departamentos (administrador)
 @Service
 public class DepartamentoService {
 

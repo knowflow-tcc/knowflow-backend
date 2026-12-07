@@ -23,13 +23,11 @@ import br.ucsal.fluxoconhecimento.excecao.FalhaAutenticacaoException;
 import br.ucsal.fluxoconhecimento.excecao.RecursoNaoEncontradoException;
 import br.ucsal.fluxoconhecimento.excecao.RegraNegocioException;
 
-// Transforma os erros da API em JSON com mensagem em português (RNF12, RNF13)
 @RestControllerAdvice
 public class TratadorGlobalErros {
 
     private static final Logger log = LoggerFactory.getLogger(TratadorGlobalErros.class);
 
-    // Bean Validation nos DTOs (ex.: título em branco - RN04)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroDTO> validacao(MethodArgumentNotValidException ex) {
         Map<String, String> campos = new LinkedHashMap<>();
@@ -66,7 +64,6 @@ public class TratadorGlobalErros {
                 "Os dados enviados estão em um formato inválido. Confira os campos e tente novamente.", Map.of());
     }
 
-    // RF16 - arquivo acima do limite
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErroDTO> arquivoGrande(MaxUploadSizeExceededException ex) {
         return resposta(HttpStatus.PAYLOAD_TOO_LARGE, "O arquivo pode ter no máximo 5 MB.", Map.of("arquivo", "O arquivo pode ter no máximo 5 MB."));
@@ -82,7 +79,6 @@ public class TratadorGlobalErros {
         return resposta(HttpStatus.BAD_REQUEST, "O valor informado em \"" + ex.getName() + "\" é inválido.", Map.of());
     }
 
-    // Erro inesperado: mensagem genérica e registro no log
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroDTO> inesperado(Exception ex) throws Exception {
         if (ex instanceof ErrorResponse) {

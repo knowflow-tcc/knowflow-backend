@@ -13,17 +13,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-// Árvore de categorias (categoria -> subcategorias).
-// No banco cada categoria só guarda o id do pai; aqui a árvore é montada em memória.
-// Usada no menu (pré-ordem), no caminho da categoria e na busca por categoria (inclui as subcategorias).
-// Complexidade: montar O(n log n), caminho O(h), subárvore e percurso O(k).
 public class ArvoreCategorias {
 
-    // Dados mínimos de uma categoria para montar a árvore
     public record Entrada(long id, String nome, Long idPai) {
     }
 
-    // Nó da árvore: uma categoria, seu pai e seus filhos
     public static final class No {
         private final long id;
         private final String nome;
@@ -52,7 +46,6 @@ public class ArvoreCategorias {
             return Collections.unmodifiableList(filhos);
         }
 
-        // Profundidade do nó: 0 para as raízes
         public int getNivel() {
             return nivel;
         }
@@ -65,16 +58,13 @@ public class ArvoreCategorias {
     private static final Comparator<No> POR_NOME =
             Comparator.comparing(No::getNome, String.CASE_INSENSITIVE_ORDER).thenComparingLong(No::getId);
 
-    // Tabela hash id -> no: acesso direto a qualquer categoria em O(1)
     private final Map<Long, No> nos = new HashMap<>();
     private final List<No> raizes = new ArrayList<>();
 
     public ArvoreCategorias(Collection<Entrada> categorias) {
-        // 1a passada: cria todos os nós
         for (Entrada c : categorias) {
             nos.put(c.id(), new No(c.id(), c.nome()));
         }
-        // 2a passada: liga cada nó ao seu pai (sem pai, ou pai inexistente = raiz)
         for (Entrada c : categorias) {
             No no = nos.get(c.id());
             No pai = c.idPai() == null ? null : nos.get(c.idPai());
@@ -90,7 +80,6 @@ public class ArvoreCategorias {
         calcularNiveis();
     }
 
-    // Percurso em largura a partir das raízes, definindo o nível de cada nó
     private void calcularNiveis() {
         Deque<No> fila = new ArrayDeque<>(raizes);
         Set<No> visitados = new HashSet<>();
@@ -120,7 +109,6 @@ public class ArvoreCategorias {
         return nos.size();
     }
 
-    // Percurso em pré-ordem: lista na ordem do menu, com o nível de cada item
     public List<No> percorrerEmPreOrdem() {
         List<No> resultado = new ArrayList<>(nos.size());
         for (No raiz : raizes) {
@@ -139,7 +127,6 @@ public class ArvoreCategorias {
         }
     }
 
-    // Caminho da raiz até a categoria, ex.: [Infraestrutura, Redes e Internet, VPN]
     public List<String> caminho(long id) {
         List<String> nomes = new ArrayList<>();
         Set<No> visitados = new HashSet<>();
@@ -150,12 +137,10 @@ public class ArvoreCategorias {
         return nomes;
     }
 
-    // Caminho em texto: "Infraestrutura > Redes e Internet > VPN"
     public String caminhoTexto(long id) {
         return String.join(" > ", caminho(id));
     }
 
-    // Ids da categoria e de todas as descendentes (busca em profundidade)
     public Set<Long> idsDaSubarvore(long id) {
         Set<Long> ids = new LinkedHashSet<>();
         No inicio = nos.get(id);
@@ -175,7 +160,6 @@ public class ArvoreCategorias {
         return ids;
     }
 
-    // Mover idCategoria para baixo de idNovoPai criaria um ciclo?
     public boolean criariaCiclo(long idCategoria, Long idNovoPai) {
         if (idNovoPai == null) {
             return false;

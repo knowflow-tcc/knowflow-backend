@@ -38,7 +38,6 @@ import br.ucsal.fluxoconhecimento.repository.CategoriaRepository;
 import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Testes da API com a aplicação completa (H2 em memória)
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -78,8 +77,6 @@ class ApiIntegracaoTest {
         usuarioRepository.save(u);
     }
 
-    // ------------------------------------------------------------------ auxiliares
-
     private MockHttpSession login(String email, String senha) throws Exception {
         MvcResult r = mvc.perform(post("/api/auth/login").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -113,8 +110,6 @@ class ApiIntegracaoTest {
                 .andReturn();
         return json.readTree(r.getResponse().getContentAsString()).get("id").asLong();
     }
-
-    // ------------------------------------------------------------------ Quadro 8 - casos de teste
 
     @Test
     void ct01LoginComDadosValidos() throws Exception {
@@ -205,7 +200,6 @@ class ApiIntegracaoTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.validada").value(true));
 
-        // RN08 - o problema passou automaticamente para "resolvido"
         mvc.perform(get("/api/problemas/" + id).session(colab))
                 .andExpect(jsonPath("$.status").value("RESOLVIDO"))
                 .andExpect(jsonPath("$.historico[*].acao").value(hasItem("VALIDACAO")));
@@ -218,8 +212,6 @@ class ApiIntegracaoTest {
         mvc.perform(get("/api/usuarios").session(sessao)).andExpect(status().isForbidden());
         mvc.perform(get("/usuarios.html").session(sessao)).andExpect(status().isForbidden());
     }
-
-    // ------------------------------------------------------------------ regras de negócio e segurança
 
     @Test
     void rn01UsuarioDesativadoNaoEntra() throws Exception {
@@ -293,7 +285,6 @@ class ApiIntegracaoTest {
         long id = registrarProblema(sessao, problema("Cabo de rede rompido", "Sem internet na sala 5",
                 idRedes, List.of()));
 
-        // O problema está em "Redes e Internet", filha de "Infraestrutura"
         mvc.perform(get("/api/busca").param("categoriaId", idInfra.toString()).session(sessao))
                 .andExpect(jsonPath("$[*].id").value(hasItem((int) id)));
         mvc.perform(get("/api/busca").param("categoriaId", idInfra.toString()).param("status", "RESOLVIDO").session(sessao))

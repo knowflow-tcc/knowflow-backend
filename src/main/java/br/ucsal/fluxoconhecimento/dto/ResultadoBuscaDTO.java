@@ -3,7 +3,6 @@ package br.ucsal.fluxoconhecimento.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 
-// Problema na lista de resultados da busca (RF08, RF19)
 public record ResultadoBuscaDTO(
         Long id,
         String titulo,

@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.service.RelatorioService;
 
-// RF22 - relatório de problemas em PDF
 @RestController
 @RequestMapping("/api/relatorios")
 public class RelatorioController {

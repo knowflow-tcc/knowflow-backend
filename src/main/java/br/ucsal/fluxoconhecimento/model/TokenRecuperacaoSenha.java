@@ -12,7 +12,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade TokenRecuperacaoSenha (RF14): link de uso único
 @Entity
 @Table(name = "token_recuperacao_senha")
 public class TokenRecuperacaoSenha {

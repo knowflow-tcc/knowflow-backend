@@ -21,7 +21,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.TokenRecuperacaoSenhaRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// RF14 - recuperação de senha por e-mail
 @Service
 public class RecuperacaoSenhaService {
 
@@ -46,7 +45,6 @@ public class RecuperacaoSenhaService {
         this.urlBase = urlBase;
     }
 
-    // Passo 1 - gera o link e envia por e-mail
     @Transactional
     public void solicitar(String email) {
         if (email == null || email.isBlank()) {
@@ -57,7 +55,6 @@ public class RecuperacaoSenhaService {
                 .ifPresent(this::enviarLink);
     }
 
-    // Passo 2 - troca a senha usando o código do link
     @Transactional
     public void redefinir(String token, String novaSenha) {
         TokenRecuperacaoSenha registro = tokenRepository.findByTokenHash(hash(token == null ? "" : token))

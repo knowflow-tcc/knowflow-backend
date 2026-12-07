@@ -11,7 +11,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import br.ucsal.fluxoconhecimento.excecao.RegraNegocioException;
 
-// RNF09 - senha com no mínimo 8 caracteres, contendo letras e números
 class PoliticaSenhaTest {
 
     @Test

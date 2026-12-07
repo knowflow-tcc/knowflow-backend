@@ -7,8 +7,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-// Transforma o texto em termos para o índice:
-// tira acentos, junta "Wi-Fi" -> "wifi", remove stopwords e passa plural simples para o singular
 public final class NormalizadorTexto {
 
     private static final Set<String> STOPWORDS = Set.of(
@@ -28,7 +26,6 @@ public final class NormalizadorTexto {
     private NormalizadorTexto() {
     }
 
-    // Termos do texto, na ordem em que aparecem (com repetições)
     public static List<String> termos(String texto) {
         if (texto == null || texto.isBlank()) {
             return List.of();

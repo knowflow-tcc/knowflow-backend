@@ -15,7 +15,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Historico (RN10, RF11)
 @Entity
 @Table(name = "historico",
         indexes = @Index(name = "idx_historico_registro", columnList = "tabela_afetada, id_registro"))
@@ -47,7 +46,6 @@ public class Historico {
     @Column(name = "id_registro", nullable = false)
     private Long idRegistro;
 
-    // Quem executou a ação
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;

@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Entidade PalavraChave (RF07)
 @Entity
 @Table(name = "palavra_chave")
 public class PalavraChave {

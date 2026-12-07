@@ -31,7 +31,6 @@ import br.ucsal.fluxoconhecimento.service.ProblemaService;
 import br.ucsal.fluxoconhecimento.service.SolucaoService;
 import jakarta.validation.Valid;
 
-// Problemas e a inclusão de causas e soluções neles
 @RestController
 @RequestMapping("/api/problemas")
 public class ProblemaController {

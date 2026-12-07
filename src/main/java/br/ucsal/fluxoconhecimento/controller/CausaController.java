@@ -14,7 +14,6 @@ import br.ucsal.fluxoconhecimento.dto.DescricaoFormDTO;
 import br.ucsal.fluxoconhecimento.service.CausaService;
 import jakarta.validation.Valid;
 
-// RF15 - editar e arquivar causas
 @RestController
 @RequestMapping("/api/causas")
 public class CausaController {

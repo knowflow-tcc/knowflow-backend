@@ -16,7 +16,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
-// Entidade Solucao (RF06, RF10)
 @Entity
 @Table(name = "solucao")
 public class Solucao {
@@ -34,7 +33,6 @@ public class Solucao {
     @Column(name = "data_registro", nullable = false)
     private LocalDateTime dataRegistro;
 
-    // RN05: só existe vinculada a um problema
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_problema", nullable = false)
     private Problema problema;
@@ -46,12 +44,10 @@ public class Solucao {
     @Column(nullable = false)
     private boolean ativo = true;
 
-    // RF17 - comentários feitos na solução
     @OneToMany(mappedBy = "solucao")
     @OrderBy("id")
     private List<Comentario> comentarios = new ArrayList<>();
 
-    // RF18 - votos "esta solução me ajudou"
     @OneToMany(mappedBy = "solucao")
     private List<AvaliacaoSolucao> avaliacoes = new ArrayList<>();
 
@@ -125,7 +121,6 @@ public class Solucao {
         return comentarios;
     }
 
-    // Comentários não arquivados
     public List<Comentario> getComentariosAtivos() {
         return comentarios.stream().filter(Comentario::isAtivo).toList();
     }
@@ -134,7 +129,6 @@ public class Solucao {
         return avaliacoes;
     }
 
-    // RF18 - quantas pessoas disseram que a solução ajudou
     public long getTotalAjudou() {
         return avaliacoes.stream().filter(AvaliacaoSolucao::isAjudou).count();
     }

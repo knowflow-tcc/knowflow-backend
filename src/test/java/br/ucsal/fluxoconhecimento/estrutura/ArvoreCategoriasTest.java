@@ -10,7 +10,6 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-// Testes da árvore de categorias
 class ArvoreCategoriasTest {
 
     private ArvoreCategorias arvore;

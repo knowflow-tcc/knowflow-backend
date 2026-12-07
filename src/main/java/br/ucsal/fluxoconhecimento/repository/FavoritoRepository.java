@@ -15,7 +15,6 @@ public interface FavoritoRepository extends JpaRepository<Favorito, Long> {
 
     boolean existsByUsuarioIdAndProblemaId(Long idUsuario, Long idProblema);
 
-    // Ids dos favoritos do usuário
     @Query("select f.problema.id from Favorito f where f.usuario.id = :idUsuario")
     Set<Long> idsDosProblemasFavoritos(Long idUsuario);
 

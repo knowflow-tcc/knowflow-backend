@@ -10,7 +10,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Categoria, com subcategorias (id_categoria_pai)
 @Entity
 @Table(name = "categoria")
 public class Categoria {

@@ -12,7 +12,6 @@ public interface TokenRecuperacaoSenhaRepository extends JpaRepository<TokenRecu
 
     Optional<TokenRecuperacaoSenha> findByTokenHash(String tokenHash);
 
-    // Invalida os links anteriores do usuário
     @Modifying
     @Query("update TokenRecuperacaoSenha t set t.usado = true where t.usuario.id = :idUsuario and t.usado = false")
     int invalidarPendentes(Long idUsuario);

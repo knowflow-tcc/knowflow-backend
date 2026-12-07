@@ -27,7 +27,6 @@ import br.ucsal.fluxoconhecimento.service.ComentarioService;
 import br.ucsal.fluxoconhecimento.service.SolucaoService;
 import jakarta.validation.Valid;
 
-// Operações sobre uma solução
 @RestController
 @RequestMapping("/api/solucoes")
 public class SolucaoController {

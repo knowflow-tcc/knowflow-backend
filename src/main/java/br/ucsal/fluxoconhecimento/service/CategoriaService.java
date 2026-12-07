@@ -19,7 +19,6 @@ import br.ucsal.fluxoconhecimento.model.Perfil;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.CategoriaRepository;
 
-// Categorias em árvore (RF07; caso de uso "Gerenciar categorias" - Gestor)
 @Service
 public class CategoriaService {
 
@@ -36,7 +35,6 @@ public class CategoriaService {
         this.eventos = eventos;
     }
 
-    // Monta a árvore com todas as categorias cadastradas
     @Transactional(readOnly = true)
     public ArvoreCategorias arvore() {
         List<ArvoreCategorias.Entrada> entradas = categoriaRepository.findAll().stream()
@@ -46,7 +44,6 @@ public class CategoriaService {
         return new ArvoreCategorias(entradas);
     }
 
-    // Lista em pré-ordem (para menus e selects)
     @Transactional(readOnly = true)
     public List<CategoriaDTO> listar(Long idUsuarioLogado) {
         usuarioLogado.obter(idUsuarioLogado);
@@ -58,7 +55,6 @@ public class CategoriaService {
                 .toList();
     }
 
-    // A árvore completa, aninhada (raízes com filhos)
     @Transactional(readOnly = true)
     public List<CategoriaNoDTO> listarArvore(Long idUsuarioLogado) {
         usuarioLogado.obter(idUsuarioLogado);
@@ -111,7 +107,6 @@ public class CategoriaService {
                 .orElseThrow(() -> new RegraNegocioException("idPai", "Categoria superior não encontrada. Escolha uma da lista."));
     }
 
-    // Não deixa repetir nome no mesmo nível da árvore
     private void garantirNomeUnicoEntreIrmas(ArvoreCategorias arvore, String nome, Long idPai, Long idIgnorar) {
         List<ArvoreCategorias.No> irmas = idPai == null || !arvore.contem(idPai)
                 ? arvore.raizes()

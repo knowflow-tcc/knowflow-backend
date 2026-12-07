@@ -10,7 +10,6 @@ import br.ucsal.fluxoconhecimento.model.Anexo;
 
 public interface AnexoRepository extends JpaRepository<Anexo, Long> {
 
-    // Anexos ativos do problema e das soluções, sem o conteúdo do arquivo
     @Query("""
             select new br.ucsal.fluxoconhecimento.dto.AnexoInfo(
                 a.id, a.nomeArquivo, a.tipoConteudo, a.tamanho, a.dataHora, u.id, u.nome, p.id, s.id)
@@ -24,7 +23,6 @@ public interface AnexoRepository extends JpaRepository<Anexo, Long> {
             """)
     List<AnexoInfo> listarDoProblema(Long idProblema);
 
-    // Ids de todos os anexos do problema, inclusive arquivados
     @Query("""
             select a.id from Anexo a
             left join a.problema p

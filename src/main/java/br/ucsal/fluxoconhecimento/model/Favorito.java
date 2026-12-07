@@ -13,7 +13,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-// Entidade Favorito (RF24)
 @Entity
 @Table(name = "favorito",
         uniqueConstraints = @UniqueConstraint(name = "uk_favorito_usuario_problema", columnNames = {"id_usuario", "id_problema"}))

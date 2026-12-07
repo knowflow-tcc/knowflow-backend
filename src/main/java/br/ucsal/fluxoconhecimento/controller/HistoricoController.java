@@ -12,7 +12,6 @@ import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.dto.HistoricoDTO;
 import br.ucsal.fluxoconhecimento.service.HistoricoService;
 
-// RF11 - histórico geral de ações (administrador)
 @RestController
 @RequestMapping("/api/historico")
 public class HistoricoController {

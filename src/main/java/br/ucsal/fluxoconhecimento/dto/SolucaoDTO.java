@@ -3,7 +3,6 @@ package br.ucsal.fluxoconhecimento.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 
-// Solução mostrada nos detalhes do problema (RF06)
 public record SolucaoDTO(
         Long id,
         String descricao,

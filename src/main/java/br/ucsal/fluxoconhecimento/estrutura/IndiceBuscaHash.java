@@ -9,23 +9,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-// Tabela hash usada na busca (RF08) e nos semelhantes (RF09).
-// Índice invertido: para cada termo, guarda os problemas que têm esse termo e o peso dele.
-// Assim a busca só olha os problemas que têm alguma palavra da consulta (O(1) para achar cada termo).
-// Relevância por TF-IDF: tf = 1 + ln(peso), idf = ln(1 + N / df).
 public class IndiceBuscaHash {
 
-    // Problema encontrado: pontuação, % de semelhança e termos em comum
     public record Resultado(long id, double pontuacao, int semelhanca, List<String> termosEmComum) {
     }
 
-    // Lista invertida: termo -> (id do problema -> peso)
     private final Map<String, Map<Long, Integer>> listasInvertidas = new HashMap<>();
 
-    // Id do problema -> (termo -> peso), para remover/reindexar rápido
     private final Map<Long, Map<String, Integer>> documentos = new HashMap<>();
 
-    // Indexa (ou reindexa) um problema
     public synchronized void indexar(long id, Map<String, Integer> pesos) {
         remover(id);
         if (pesos.isEmpty()) {
@@ -37,7 +29,6 @@ public class IndiceBuscaHash {
                 listasInvertidas.computeIfAbsent(termo, t -> new HashMap<>()).put(id, peso));
     }
 
-    // Tira um problema do índice (ex.: quando é arquivado)
     public synchronized void remover(long id) {
         Map<String, Integer> termosAntigos = documentos.remove(id);
         if (termosAntigos == null) {
@@ -59,7 +50,6 @@ public class IndiceBuscaHash {
         documentos.clear();
     }
 
-    // Consulta por código em O(1): o problema está indexado?
     public synchronized boolean contem(long id) {
         return documentos.containsKey(id);
     }
@@ -72,12 +62,10 @@ public class IndiceBuscaHash {
         return listasInvertidas.size();
     }
 
-    // Ids de todos os problemas indexados
     public synchronized Set<Long> ids() {
         return Set.copyOf(documentos.keySet());
     }
 
-    // Busca os problemas mais relevantes para os termos da consulta
     public synchronized List<Resultado> buscar(Collection<String> termosConsulta, int limite, Long ignorarId) {
         int totalDocs = documentos.size();
         Map<Long, Double> pontuacoes = new HashMap<>();
@@ -85,7 +73,6 @@ public class IndiceBuscaHash {
         Map<Long, List<String>> termosEmComum = new HashMap<>();
         double idfTotalConsulta = 0;
 
-        // Cada termo distinto da consulta visita APENAS a sua lista na tabela hash
         for (String termo : new LinkedHashSet<>(termosConsulta)) {
             Map<Long, Integer> lista = listasInvertidas.get(termo);
             int df = lista == null ? 1 : lista.size();

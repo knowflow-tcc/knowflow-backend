@@ -33,7 +33,6 @@ import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 
-// RF06, RF10 e as regras RN05, RN07, RN08 e RN10 aplicadas às soluções
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class SolucaoServiceTest {

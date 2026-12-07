@@ -9,7 +9,6 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-// Envio de e-mails (RF14)
 @Service
 public class EnvioEmailService {
 
@@ -45,7 +44,6 @@ public class EnvioEmailService {
         try {
             sender.send(mensagem);
         } catch (MailException e) {
-            // Não revela ao usuário se o e-mail existe; apenas registra a falha
             log.error("Falha ao enviar e-mail para {}", para, e);
         }
     }

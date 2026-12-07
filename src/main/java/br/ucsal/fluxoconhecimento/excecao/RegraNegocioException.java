@@ -1,6 +1,5 @@
 package br.ucsal.fluxoconhecimento.excecao;
 
-// Violação de uma regra de negócio (ex.: e-mail repetido - RN02)
 public class RegraNegocioException extends RuntimeException {
 
     private final String campo;

@@ -46,7 +46,6 @@ import br.ucsal.fluxoconhecimento.repository.CategoriaRepository;
 import br.ucsal.fluxoconhecimento.repository.DepartamentoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Testes de ponta a ponta dos requisitos desejáveis
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -80,8 +79,6 @@ class DesejaveisIntegracaoTest {
     private void criarUsuario(String email, Perfil perfil, Departamento departamento) {
         usuarioRepository.save(new Usuario(email, email, passwordEncoder.encode(SENHA), perfil, departamento));
     }
-
-    // ------------------------------------------------------------------ auxiliares
 
     private MockHttpSession login(String email) throws Exception {
         MvcResult r = mvc.perform(post("/api/auth/login").with(csrf())
@@ -128,8 +125,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(status().isOk()).andReturn()).get("naoLidas").asLong();
     }
 
-    // ------------------------------------------------------------------ RF24 favoritos
-
     @Test
     void rf24MarcarEDesmarcarFavoritoEFiltrarNaBusca() throws Exception {
         MockHttpSession autor = login("autor@suporte.com");
@@ -158,8 +153,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(status().isNoContent());
         assertTrue(detalhes(admin, id).get("favorito").asBoolean());
     }
-
-    // ------------------------------------------------------------------ RF17 comentários + RF21 notificações
 
     @Test
     void rf17ComentarSolucaoERf21NotificarOAutor() throws Exception {
@@ -214,8 +207,6 @@ class DesejaveisIntegracaoTest {
         assertEquals(0, detalhes(autor, id).get("solucoes").get(0).get("comentarios").size());
     }
 
-    // ------------------------------------------------------------------ RF18 "me ajudou"
-
     @Test
     void rf18VotoMeAjudouETrocaDeVoto() throws Exception {
         MockHttpSession autor = login("autor@suporte.com");
@@ -258,8 +249,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(jsonPath("$.solucoesMaisUteis[*].rotulo").value(hasItem(containsString("Nobreak apitando"))));
     }
 
-    // ------------------------------------------------------------------ RF10 + RF21
-
     @Test
     void rf21AutorENotificadoQuandoASolucaoEValidada() throws Exception {
         MockHttpSession autor = login("autor@suporte.com");
@@ -273,8 +262,6 @@ class DesejaveisIntegracaoTest {
         mvc.perform(get("/api/notificacoes").session(autor))
                 .andExpect(jsonPath("$.itens[0].mensagem").value(containsString("foi validada")));
     }
-
-    // ------------------------------------------------------------------ RF16 anexos
 
     @Test
     void rf16AnexarBaixarEArquivarImagem() throws Exception {
@@ -341,8 +328,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(status().isForbidden());
     }
 
-    // ------------------------------------------------------------------ RF22 relatório em PDF
-
     @Test
     void rf22GestorGeraORelatorioEmPdf() throws Exception {
         registrarProblema(login("autor@suporte.com"), "Ar-condicionado pingando");
@@ -372,8 +357,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(jsonPath("$.mensagem").value(containsString("data final não pode ser anterior")));
     }
 
-    // ------------------------------------------------------------------ RF14 recuperação de senha
-
     @Test
     void rf14PedirRecuperacaoNaoExigeLoginENaoRevelaSeOEmailExiste() throws Exception {
         mvc.perform(post("/api/auth/recuperar-senha").with(csrf()).contentType(MediaType.APPLICATION_JSON)
@@ -392,8 +375,6 @@ class DesejaveisIntegracaoTest {
                 .andExpect(jsonPath("$.mensagem").value(containsString("inválido, já foi usado ou expirou")));
     }
 
-    // ------------------------------------------------------------------ Dados iniciais
-
     @Test
     void administradorInicialComDepartamentoAcentuadoCorretamente() throws Exception {
         MvcResult r = mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
@@ -402,8 +383,6 @@ class DesejaveisIntegracaoTest {
                 .andReturn();
         assertEquals("Administração", lerJson(r).get("departamentoNome").asText());
     }
-
-    // ------------------------------------------------------------------ Swagger
 
     @Test
     void documentacaoDaApiDisponivel() throws Exception {

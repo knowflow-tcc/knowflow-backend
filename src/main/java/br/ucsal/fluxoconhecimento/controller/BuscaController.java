@@ -17,7 +17,6 @@ import br.ucsal.fluxoconhecimento.dto.SemelhanteDTO;
 import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.service.BuscaService;
 
-// RF08/RF19 - busca com filtros e ordenação; RF09 - sugestão de semelhantes
 @RestController
 @RequestMapping("/api/busca")
 public class BuscaController {

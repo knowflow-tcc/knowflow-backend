@@ -14,7 +14,6 @@ import br.ucsal.fluxoconhecimento.model.Problema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.CausaRepository;
 
-// RF05 - associar uma ou mais causas a um problema; RF15 - editar e arquivar
 @Service
 public class CausaService {
 
@@ -66,7 +65,6 @@ public class CausaService {
         return Conversor.causa(causa, usuario);
     }
 
-    // RN05 - o problema precisa existir e estar ativo
     private Problema problemaAtivoParaInclusao(Long idProblema) {
         Problema problema = problemaService.buscarEntidade(idProblema);
         if (!problema.isAtivo()) {

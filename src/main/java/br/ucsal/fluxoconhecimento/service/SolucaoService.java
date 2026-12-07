@@ -17,7 +17,6 @@ import br.ucsal.fluxoconhecimento.model.StatusProblema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 
-// RF06 - soluções; RF15 - editar e arquivar; RF10 - validação
 @Service
 public class SolucaoService {
 
@@ -80,7 +79,6 @@ public class SolucaoService {
         return Conversor.solucao(solucao, usuario);
     }
 
-    // RF10 - o gestor indica a solução como eficaz
     @Transactional
     public SolucaoDTO validar(Long id, Long idUsuarioLogado) {
         Usuario usuario = usuarioLogado.obter(idUsuarioLogado);
@@ -96,13 +94,11 @@ public class SolucaoService {
         solucao.setValidada(true);
         historicoService.registrar(AcaoHistorico.VALIDACAO, Historico.TABELA_SOLUCAO, solucao.getId(), usuario);
 
-        // RN08 - o problema passa automaticamente para "resolvido"
         if (problema.getStatus() != StatusProblema.RESOLVIDO) {
             problema.setStatus(StatusProblema.RESOLVIDO);
             historicoService.registrar(AcaoHistorico.ALTERACAO, Historico.TABELA_PROBLEMA, problema.getId(), usuario);
         }
 
-        // RF21 - avisa o autor da solução
         notificacaoService.notificar(solucao.getUsuario(), usuario, problema,
                 "Sua solução em \"" + problema.getTitulo() + "\" foi validada por " + usuario.getNome() + ".");
         return Conversor.solucao(solucao, usuario);

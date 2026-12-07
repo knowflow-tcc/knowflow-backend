@@ -14,7 +14,6 @@ import br.ucsal.fluxoconhecimento.model.Problema;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.NotificacaoRepository;
 
-// RF21 - notifica o autor quando a sua solução é validada ou comentada
 @Service
 public class NotificacaoService {
 
@@ -28,7 +27,6 @@ public class NotificacaoService {
         this.usuarioLogado = usuarioLogado;
     }
 
-    // Cria o aviso para destinatario
     @Transactional
     public void notificar(Usuario destinatario, Usuario autorDaAcao, Problema problema, String mensagem) {
         if (Objects.equals(destinatario.getId(), autorDaAcao.getId()) || !destinatario.isAtivo()) {

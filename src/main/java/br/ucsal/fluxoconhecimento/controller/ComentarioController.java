@@ -10,7 +10,6 @@ import br.ucsal.fluxoconhecimento.config.UsuarioAutenticado;
 import br.ucsal.fluxoconhecimento.dto.ComentarioDTO;
 import br.ucsal.fluxoconhecimento.service.ComentarioService;
 
-// RF17 - arquivar comentários
 @RestController
 @RequestMapping("/api/comentarios")
 public class ComentarioController {

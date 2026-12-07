@@ -2,7 +2,6 @@ package br.ucsal.fluxoconhecimento.dto;
 
 import java.util.List;
 
-// Problema semelhante sugerido no cadastro (RF09)
 public record SemelhanteDTO(
         Long id,
         String titulo,

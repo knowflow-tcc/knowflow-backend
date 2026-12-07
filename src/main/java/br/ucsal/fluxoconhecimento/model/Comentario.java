@@ -12,7 +12,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Comentario (RF17)
 @Entity
 @Table(name = "comentario")
 public class Comentario {

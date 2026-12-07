@@ -37,7 +37,6 @@ import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 import br.ucsal.fluxoconhecimento.repository.UsuarioRepository;
 
-// Dados de demonstração (apresentação e testes manuais das telas)
 @Component
 @Order(2)
 @ConditionalOnProperty(name = "knowflow.demo", havingValue = "true")
@@ -105,7 +104,6 @@ public class DadosDemonstracao implements CommandLineRunner {
         Categoria ferias = categoria("Férias e benefícios", processos);
         Categoria reembolso = categoria("Reembolso", processos);
 
-        // 1) Resolvido, com solução validada, votos e comentário
         Problema vpn = problema("VPN não conecta fora da empresa",
                 "Ao tentar conectar na VPN de casa aparece \"falha na autenticação\". Dentro da empresa a rede funciona normalmente.",
                 carlos, ti, redes, agora.minusMonths(4).minusDays(3), "vpn", "acesso remoto", "certificado");
@@ -117,7 +115,6 @@ public class DadosDemonstracao implements CommandLineRunner {
         voto(vpnSolucao, pedro, true);
         comentario(vpnSolucao, "Funcionou aqui também. Precisei reiniciar o notebook depois de importar.", pedro);
 
-        // 2 e 3) Problemas parecidos (aparecem como recorrentes no painel)
         Problema impressora = problema("Impressora do 2º andar não imprime",
                 "Os documentos ficam parados na fila de impressão e a impressora do 2º andar não imprime nada.",
                 beatriz, ti, impressoras, agora.minusMonths(2).minusDays(10), "impressora", "fila de impressão");
@@ -129,7 +126,6 @@ public class DadosDemonstracao implements CommandLineRunner {
                 "Mandei imprimir e a impressora do segundo andar não imprime; o documento fica na fila de impressão.",
                 pedro, ti, impressoras, agora.minusDays(12), "impressora");
 
-        // 4) Resolvido sem validação (marcado pelo autor)
         Problema celular = problema("E-mail não sincroniza no celular",
                 "Depois da troca de senha o e-mail corporativo parou de sincronizar no celular.",
                 carlos, ti, email, agora.minusMonths(1).minusDays(5), "e-mail", "celular", "senha");
@@ -138,13 +134,11 @@ public class DadosDemonstracao implements CommandLineRunner {
                 celular.getDataRegistro().plusHours(5));
         celular.setStatus(StatusProblema.RESOLVIDO);
 
-        // 5) Aberto, só com causa
         Problema nota = problema("Erro ao emitir nota fiscal no ERP",
                 "Ao emitir a nota fiscal o ERP mostra \"rejeição 539: duplicidade de NF-e\".",
                 pedro, financeiro, erp, agora.minusDays(20), "nota fiscal", "erp");
         causa(nota, "A numeração da nota pulou após uma queda de conexão durante a emissão anterior.", pedro);
 
-        // 6) RH - gestora registra e valida
         Problema feriasProblema = problema("Como solicitar férias pelo portal",
                 "Colaboradores novos não encontram onde pedir férias no portal do RH.",
                 marina, rh, ferias, agora.minusMonths(3), "férias", "portal do rh");
@@ -153,7 +147,6 @@ public class DadosDemonstracao implements CommandLineRunner {
         validar(feriasSolucao, marina);
         voto(feriasSolucao, pedro, true);
 
-        // 7 e 8) Abertos
         problema("Reembolso de despesas recusado sem motivo",
                 "O pedido de reembolso de táxi foi recusado no sistema, mas não aparece o motivo.",
                 pedro, financeiro, reembolso, agora.minusDays(4), "reembolso");

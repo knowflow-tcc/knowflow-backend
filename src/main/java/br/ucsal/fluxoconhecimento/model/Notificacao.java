@@ -13,7 +13,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Entidade Notificacao (RF21)
 @Entity
 @Table(name = "notificacao",
         indexes = @Index(name = "idx_notificacao_usuario", columnList = "id_usuario, lida"))
@@ -32,12 +31,10 @@ public class Notificacao {
     @Column(name = "data_hora", nullable = false)
     private LocalDateTime dataHora;
 
-    // Destinatário: o autor da solução
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
-    // Problema ao qual o aviso leva quando clicado
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_problema", nullable = false)
     private Problema problema;

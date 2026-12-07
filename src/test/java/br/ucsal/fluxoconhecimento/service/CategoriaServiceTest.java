@@ -32,7 +32,6 @@ import br.ucsal.fluxoconhecimento.model.Perfil;
 import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.CategoriaRepository;
 
-// RF07 - categorias em árvore, geridas pelo gestor
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class CategoriaServiceTest {

@@ -17,7 +17,6 @@ import br.ucsal.fluxoconhecimento.model.Usuario;
 import br.ucsal.fluxoconhecimento.repository.ComentarioRepository;
 import br.ucsal.fluxoconhecimento.repository.SolucaoRepository;
 
-// RF17 - comentar soluções registradas (Colaborador e Gestor)
 @Service
 public class ComentarioService {
 

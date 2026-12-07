@@ -41,7 +41,6 @@ import br.ucsal.fluxoconhecimento.repository.FavoritoRepository;
 import br.ucsal.fluxoconhecimento.repository.PalavraChaveRepository;
 import br.ucsal.fluxoconhecimento.repository.ProblemaRepository;
 
-// RF04, RF07, RF15 e RF23 com as regras RN06, RN09 e RN10
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class ProblemaServiceTest {
