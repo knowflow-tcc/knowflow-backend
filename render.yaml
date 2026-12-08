@@ -1,0 +1,37 @@
+databases:
+  - name: knowflow-db
+    plan: free
+    databaseName: fluxoconhecimento
+    user: knowflow
+
+services:
+  - type: web
+    name: knowflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /login.html
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: knowflow-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: knowflow-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: knowflow-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: knowflow-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: knowflow-db
+          property: password
+      - key: KNOWFLOW_DEMO
+        value: "true"
+      - key: URL_BASE
+        value: https://knowflow.onrender.com
